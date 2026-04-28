@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio | Early Childhood Contexts</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      background: linear-gradient(135deg, #0b1220, #111b34, #0f2a3d);
+      color: #e5e7eb;
+    }
+
+    /* Floating background blobs */
+    .blob {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.35;
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .blob:nth-child(1) {
+      background: radial-gradient(circle, #38bdf8, transparent 60%);
+      top: 8%;
+      left: 8%;
+    }
+
+    .blob:nth-child(2) {
+      background: radial-gradient(circle, #6366f1, transparent 60%);
+      top: 15%;
+      right: 10%;
+      animation-delay: 2s;
+    }
+
+    .blob:nth-child(3) {
+      background: radial-gradient(circle, #14b8a6, transparent 60%);
+      bottom: 10%;
+      left: 25%;
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-35px) scale(1.05); }
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 92vw;
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+
+      padding: 35px;
+      border-radius: 24px;
+
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(18px);
+
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      animation: fadeIn 0.9s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      font-size: 2.7rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #38bdf8, #6366f1, #14b8a6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      opacity: 0.8;
+      margin-top: 8px;
+      color: #cbd5e1;
+    }
+
+    .info {
+      margin: 18px 0;
+      color: #94a3b8;
+    }
+
+    /* GRID */
+    .topics {
+      margin-top: 25px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+    }
+
+    /* CARDS */
+    .card {
+      padding: 16px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: #e2e8f0;
+
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(56,189,248,0.4);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.15),
+        transparent
+      );
+      transition: 0.6s;
+    }
+
+    .card:hover::before {
+      left: 120%;
+    }
+
+    /* BUTTON */
+    .btn {
+      margin-top: 22px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 999px;
+
+      background: linear-gradient(90deg, #38bdf8, #6366f1);
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(56,189,248,0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(99,102,241,0.35);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .topics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topics {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="blob"></div>
+  <div class="blob"></div>
+  <div class="blob"></div>
+
+  <div class="container">
+
+    <h1>Digital Portfolio</h1>
+    <h2>Supporting Diverse Early Childhood Contexts</h2>
+
+    <div class="info">
+      <strong>By:</strong> Sarbjot Kaur | <strong>ID:</strong> IKO3009177
+    </div>
+
+    <div class="topics">
+
+      <a href="economic.html" class="card">
+        Economic Contexts<br>Poverty, Housing Stress
+      </a>
+
+      <a href="social_contexts_page.html" class="card">
+        Social Contexts<br>Isolation, Divorce, Care
+      </a>
+
+      <a href="cultural.html" class="card">
+        Cultural Diversity<br>First Nations, Refugees
+      </a>
+
+      <a href="health.html" class="card">
+        Health & Wellbeing<br>Mental Illness, Trauma
+      </a>
+
+      <a href="crisis.html" class="card">
+        Crisis & Emergency<br>Disasters, Violence
+      </a>
+
+      <a href="references_page.html" class="card">
+        References<br>Sources & Research Materials
+      </a>
+
+    </div>
+
+    <button class="btn" onclick="enter()">Enter Portfolio</button>
+
+  </div>
+
+  <script>
+    function enter(){
+      alert("Welcome to my portfolio!");
+    }
+  </script>
+
+</body>
+</html>
